@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buon Compleanno Simona! 🎁</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #3d0d1b, #0d0508);
+      color: #fff;
+      text-align: center;
+      padding: 24px;
+      overflow-x: hidden;
+    }
+    h1 { font-size: 2.05rem; margin-bottom: 8px; letter-spacing: -0.5px; }
+    p.sub { color: #e2b8c4; margin-bottom: 36px; font-size: 1.05rem; }
+
+    .gift-wrapper {
+      cursor: pointer;
+      position: relative;
+      width: 180px;
+      height: 180px;
+      margin: 10px auto;
+      animation: bounce 1.8s infinite;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    .lid {
+      width: 196px;
+      height: 42px;
+      background: linear-gradient(135deg, #991b38, #6b1025);
+      border-radius: 8px;
+      position: relative;
+      left: -8px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.45);
+      z-index: 2;
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+    .lid::before, .box::before {
+      content: "";
+      position: absolute;
+      width: 34px;
+      height: 100%;
+      background: linear-gradient(90deg, #e5b254, #fae09e, #e5b254);
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .box {
+      width: 180px;
+      height: 135px;
+      background: linear-gradient(135deg, #7a132b, #4f0a1a);
+      border-radius: 0 0 14px 14px;
+      position: relative;
+      box-shadow: 0 18px 35px rgba(0,0,0,0.6);
+    }
+    .bow {
+      position: absolute;
+      top: -32px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 44px;
+      z-index: 3;
+    }
+    .gift-wrapper.open { animation: none; }
+    .gift-wrapper.open .lid {
+      transform: translateY(-75px) rotate(-20deg);
+      opacity: 0;
+    }
+
+    .reveal {
+      display: none;
+      width: 100%;
+      max-width: 370px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 28px;
+      padding: 26px 20px;
+      backdrop-filter: blur(12px);
+      animation: popIn 0.75s cubic-bezier(0.17, 0.89, 0.32, 1.28) forwards;
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.6) translateY(30px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .badge {
+      display: inline-block;
+      background: #8a1934;
+      color: #ffdce4;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      margin-bottom: 12px;
+    }
+    .reveal h2 { font-size: 1.55rem; line-height: 1.2; margin-bottom: 4px; }
+    .color-label { color: #e8a2b4; font-size: 0.95rem; font-weight: 600; margin-bottom: 14px; }
+    .phone-svg { width: 165px; height: auto; margin: 4px auto 16px; display: block; filter: drop-shadow(0 16px 24px rgba(0,0,0,0.65)); }
+
+    .dedica-box {
+      background: rgba(255, 255, 255, 0.06);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 16px 14px;
+      margin-top: 6px;
+    }
+    .dedica-box p.msg {
+      color: #f6e6ea;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+    .dedica-box .voucher {
+      font-size: 0.85rem;
+      color: #fae09e;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Buon Compleanno Simona! 🎉</h1>
+  <p class="sub" id="subtitle">Tocca il pacchetto per scartare il tuo regalo...</p>
+
+  <div class="gift-wrapper" id="gift" onclick="openGift()">
+    <div class="bow">🎀</div>
+    <div class="lid"></div>
+    <div class="box"></div>
+  </div>
+
+  <div class="reveal" id="reveal">
+    <span class="badge">PER TE, SIMONA</span>
+    <h2>iPhone 18 Pro Max</h2>
+    <div class="color-label">Edizione Bordeaux</div>
+
+    <svg class="phone-svg" viewBox="0 0 220 440" xmlns="http://w3.org">
+      <defs>
+        <linearGradient id="bordeauxBody" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#6e172b"/>
+          <stop offset="50%" stop-color="#4d0d1c"/>
+          <stop offset="100%" stop-color="#2e0610"/>
+        </linearGradient>
+        <linearGradient id="frameMetal" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#8c263e"/>
+          <stop offset="50%" stop-color="#4a0e1d"/>
+          <stop offset="100%" stop-color="#7d1f35"/>
+        </linearGradient>
+        <radialGradient id="lensGrad" cx="35%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#3b4c6b"/>
+          <stop offset="45%" stop-color="#111622"/>
+          <stop offset="100%" stop-color="#05070a"/>
+        </radialGradient>
+      </defs>
+      <rect x="10" y="10" width="200" height="420" rx="38" fill="url(#frameMetal)"/>
+      <rect x="15" y="15" width="190" height="410" rx="34" fill="url(#bordeauxBody)"/>
+      <rect x="28" y="28" width="96" height="102" rx="24" fill="#591122" stroke="#7c1d34" stroke-width="2"/>
+      <circle cx="56" cy="56" r="18" fill="#1a1a1a" stroke="#852239" stroke-width="2.5"/>
+      <circle cx="56" cy="56" r="11" fill="url(#lensGrad)"/>
+      <circle cx="56" cy="102" r="18" fill="#1a1a1a" stroke="#852239" stroke-width="2.5"/>
+      <circle cx="56" cy="102" r="11" fill="url(#lensGrad)"/>
+      <circle cx="98" cy="79" r="18" fill="#1a1a1a" stroke="#852239" stroke-width="2.5"/>
+      <circle cx="98" cy="79" r="11" fill="url(#lensGrad)"/>
+      <circle cx="98" cy="46" r="5" fill="#f7e8c8"/>
+      <circle cx="98" cy="112" r="5" fill="#141414"/>
+      <circle cx="110" cy="225" r="16" fill="rgba(255,255,255,0.12)"/>
+    </svg>
+
+    <div class="dedica-box">
+      <p class="msg">Tantissimi auguri Simona! Un piccolo grande pensiero per festeggiare al meglio questo giorno speciale. Ti meriti il meglio! ❤️</p>
+      <div class="voucher">✨ Pronto per essere scartato anche dal vivo ✨</div>
+    </div>
+  </div>
+
+  <script src="https://jsdelivr.net"></script>
+  <script>
+    function openGift() {
+      const gift = document.getElementById('gift');
+      if (gift.classList.contains('open')) return;
+      gift.classList.add('open');
+      document.getElementById('subtitle').textContent = 'Sorpresa!! 🥳';
+
+      if (typeof confetti === 'function') {
+        confetti({ particleCount: 130, spread: 80, origin: { y: 0.6 } });
+      }
+
+      setTimeout(() => {
+        gift.style.display = 'none';
+        document.getElementById('reveal').style.display = 'block';
+      }, 450);
+    }
+  </script>
+</body>
+</html>
