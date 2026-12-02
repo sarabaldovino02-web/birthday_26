@@ -21,14 +21,17 @@
     h1 { font-size: 2.05rem; margin-bottom: 8px; letter-spacing: -0.5px; }
     p.sub { color: #e2b8c4; margin-bottom: 36px; font-size: 1.05rem; }
 
-    .gift-wrapper {
+    .gift-btn {
+      background: none;
+      border: none;
       cursor: pointer;
       position: relative;
-      width: 180px;
-      height: 180px;
+      width: 196px;
+      height: 190px;
       margin: 10px auto;
       animation: bounce 1.8s infinite;
       -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
     @keyframes bounce {
       0%, 100% { transform: translateY(0); }
@@ -40,10 +43,9 @@
       background: linear-gradient(135deg, #991b38, #6b1025);
       border-radius: 8px;
       position: relative;
-      left: -8px;
       box-shadow: 0 6px 14px rgba(0,0,0,0.45);
       z-index: 2;
-      transition: transform 0.6s ease, opacity 0.6s ease;
+      transition: transform 0.55s ease, opacity 0.55s ease;
     }
     .lid::before, .box::before {
       content: "";
@@ -57,6 +59,7 @@
     .box {
       width: 180px;
       height: 135px;
+      margin: 0 auto;
       background: linear-gradient(135deg, #7a132b, #4f0a1a);
       border-radius: 0 0 14px 14px;
       position: relative;
@@ -64,14 +67,15 @@
     }
     .bow {
       position: absolute;
-      top: -32px;
+      top: -28px;
       left: 50%;
       transform: translateX(-50%);
       font-size: 44px;
       z-index: 3;
+      pointer-events: none;
     }
-    .gift-wrapper.open { animation: none; }
-    .gift-wrapper.open .lid {
+    .gift-btn.open { animation: none; }
+    .gift-btn.open .lid {
       transform: translateY(-75px) rotate(-20deg);
       opacity: 0;
     }
@@ -85,7 +89,7 @@
       border-radius: 28px;
       padding: 26px 20px;
       backdrop-filter: blur(12px);
-      animation: popIn 0.75s cubic-bezier(0.17, 0.89, 0.32, 1.28) forwards;
+      animation: popIn 0.7s cubic-bezier(0.17, 0.89, 0.32, 1.28) forwards;
     }
     @keyframes popIn {
       0% { opacity: 0; transform: scale(0.6) translateY(30px); }
@@ -123,7 +127,20 @@
       font-size: 0.85rem;
       color: #fae09e;
       font-weight: 600;
-      letter-spacing: 0.3px;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -12px;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 99;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(720deg); opacity: 0; }
     }
   </style>
 </head>
@@ -132,11 +149,11 @@
   <h1>Buon Compleanno Simona! 🎉</h1>
   <p class="sub" id="subtitle">Tocca il pacchetto per scartare il tuo regalo...</p>
 
-  <div class="gift-wrapper" id="gift" onclick="openGift()">
+  <button type="button" class="gift-btn" id="gift" aria-label="Apri regalo">
     <div class="bow">🎀</div>
     <div class="lid"></div>
     <div class="box"></div>
-  </div>
+  </button>
 
   <div class="reveal" id="reveal">
     <span class="badge">PER TE, SIMONA</span>
@@ -181,23 +198,41 @@
     </div>
   </div>
 
-  <script src="https://jsdelivr.net"></script>
   <script>
-    function openGift() {
-      const gift = document.getElementById('gift');
-      if (gift.classList.contains('open')) return;
-      gift.classList.add('open');
-      document.getElementById('subtitle').textContent = 'Sorpresa!! 🥳';
+    const giftBtn = document.getElementById('gift');
+    let opened = false;
 
-      if (typeof confetti === 'function') {
-        confetti({ particleCount: 130, spread: 80, origin: { y: 0.6 } });
+    function launchConfetti() {
+      const colors = ['#fae09e', '#ff4d79', '#ffffff', '#e5b254', '#ff85a2'];
+      for (let i = 0; i < 65; i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        c.style.animationDuration = (1.8 + Math.random() * 1.8) + 's';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4000);
       }
+    }
+
+    function openGift() {
+      if (opened) return;
+      opened = true;
+      giftBtn.classList.add('open');
+      document.getElementById('subtitle').textContent = 'Sorpresa!! 🥳';
+      launchConfetti();
 
       setTimeout(() => {
-        gift.style.display = 'none';
+        giftBtn.style.display = 'none';
         document.getElementById('reveal').style.display = 'block';
       }, 450);
     }
+
+    giftBtn.addEventListener('click', openGift);
+    giftBtn.addEventListener('touchend', function(e) {
+      e.preventDefault();
+      openGift();
+    });
   </script>
 </body>
 </html>
