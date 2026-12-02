@@ -18,12 +18,18 @@
       padding: 24px;
       overflow-x: hidden;
     }
+
+    #toggle {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
     h1 { font-size: 2.05rem; margin-bottom: 8px; letter-spacing: -0.5px; }
     p.sub { color: #e2b8c4; margin-bottom: 36px; font-size: 1.05rem; }
 
-    .gift-btn {
-      background: none;
-      border: none;
+    .gift-label {
+      display: block;
       cursor: pointer;
       position: relative;
       width: 196px;
@@ -31,7 +37,7 @@
       margin: 10px auto;
       animation: bounce 1.8s infinite;
       -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
+      user-select: none;
     }
     @keyframes bounce {
       0%, 100% { transform: translateY(0); }
@@ -45,7 +51,6 @@
       position: relative;
       box-shadow: 0 6px 14px rgba(0,0,0,0.45);
       z-index: 2;
-      transition: transform 0.55s ease, opacity 0.55s ease;
     }
     .lid::before, .box::before {
       content: "";
@@ -72,12 +77,6 @@
       transform: translateX(-50%);
       font-size: 44px;
       z-index: 3;
-      pointer-events: none;
-    }
-    .gift-btn.open { animation: none; }
-    .gift-btn.open .lid {
-      transform: translateY(-75px) rotate(-20deg);
-      opacity: 0;
     }
 
     .reveal {
@@ -89,8 +88,20 @@
       border-radius: 28px;
       padding: 26px 20px;
       backdrop-filter: blur(12px);
+    }
+
+    /* Apertura garantita in puro CSS al tocco */
+    #toggle:checked ~ .gift-label {
+      display: none;
+    }
+    #toggle:checked ~ .sub {
+      display: none;
+    }
+    #toggle:checked ~ .reveal {
+      display: block;
       animation: popIn 0.7s cubic-bezier(0.17, 0.89, 0.32, 1.28) forwards;
     }
+
     @keyframes popIn {
       0% { opacity: 0; transform: scale(0.6) translateY(30px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
@@ -128,35 +139,23 @@
       color: #fae09e;
       font-weight: 600;
     }
-
-    .confetti {
-      position: fixed;
-      top: -12px;
-      width: 10px;
-      height: 10px;
-      border-radius: 2px;
-      pointer-events: none;
-      z-index: 99;
-      animation: fall linear forwards;
-    }
-    @keyframes fall {
-      to { transform: translateY(105vh) rotate(720deg); opacity: 0; }
-    }
   </style>
 </head>
 <body>
 
-  <h1>Buon Compleanno Simona! 🎉</h1>
-  <p class="sub" id="subtitle">Tocca il pacchetto per scartare il tuo regalo...</p>
+  <input type="checkbox" id="toggle" />
 
-  <button type="button" class="gift-btn" id="gift" aria-label="Apri regalo">
+  <h1>Buon Compleanno Simona! 🎉</h1>
+  <p class="sub">Tocca il pacchetto per scartare il tuo regalo...</p>
+
+  <label for="toggle" class="gift-label">
     <div class="bow">🎀</div>
     <div class="lid"></div>
     <div class="box"></div>
-  </button>
+  </label>
 
-  <div class="reveal" id="reveal">
-    <span class="badge">PER TE, SIMONA</span>
+  <div class="reveal">
+    <span class="badge">SORPRESA! PER TE, SIMONA 🥳</span>
     <h2>iPhone 18 Pro Max</h2>
     <div class="color-label">Edizione Bordeaux</div>
 
@@ -198,41 +197,5 @@
     </div>
   </div>
 
-  <script>
-    const giftBtn = document.getElementById('gift');
-    let opened = false;
-
-    function launchConfetti() {
-      const colors = ['#fae09e', '#ff4d79', '#ffffff', '#e5b254', '#ff85a2'];
-      for (let i = 0; i < 65; i++) {
-        const c = document.createElement('div');
-        c.className = 'confetti';
-        c.style.left = Math.random() * 100 + 'vw';
-        c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-        c.style.animationDuration = (1.8 + Math.random() * 1.8) + 's';
-        document.body.appendChild(c);
-        setTimeout(() => c.remove(), 4000);
-      }
-    }
-
-    function openGift() {
-      if (opened) return;
-      opened = true;
-      giftBtn.classList.add('open');
-      document.getElementById('subtitle').textContent = 'Sorpresa!! 🥳';
-      launchConfetti();
-
-      setTimeout(() => {
-        giftBtn.style.display = 'none';
-        document.getElementById('reveal').style.display = 'block';
-      }, 450);
-    }
-
-    giftBtn.addEventListener('click', openGift);
-    giftBtn.addEventListener('touchend', function(e) {
-      e.preventDefault();
-      openGift();
-    });
-  </script>
 </body>
 </html>
